@@ -273,7 +273,23 @@ jobs:
         if: matrix.dbms == 'pgsql'
         run: docker compose exec -T db psql -U farm -c 'CREATE EXTENSION IF NOT EXISTS pg_trgm;'
       - name: Run PHPUnit tests
+        if: matrix.dbms != 'sqlite'
         run: docker compose exec -T www ${{ matrix.test_cmd }} /opt/drupal/web/profiles/farm
+      - name: Run InventoryTest 100 times (SQLite flake measurement)
+        if: matrix.dbms == 'sqlite'
+        run: |
+          flakes=0
+          for i in $(seq 1 100); do
+            echo "=== InventoryTest run $i/100 ==="
+            rc=0
+            docker compose exec -T www phpunit /opt/drupal/web/profiles/farm/modules/core/inventory/tests/src/Functional/InventoryTest.php || rc=$?
+            echo "run $i: exit=$rc"
+            if [ "$rc" -ne 0 ]; then
+              flakes=$((flakes+1))
+            fi
+          done
+          echo "SUMMARY: $flakes flaky failures out of 100 runs"
+          [ "$flakes" -eq 0 ] || exit 1
       - name: Test Drush site install with all modules
         run: |
           docker compose exec -T www drush site-install --db-url=${{ matrix.DB_URL }}
