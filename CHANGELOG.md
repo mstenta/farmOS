@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- [Require "access user profiles" permission to view user display names #1129](https://github.com/farmOS/farmOS/pull/1129)
+
 ## [4.0.13] 2026-11-27
 
 ### Security
