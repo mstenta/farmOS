@@ -26,7 +26,7 @@
         "drupal/entity": "1.8",
         "drupal/entity_browser": "^2.12",
         "drupal/entity_reference_integrity": "^2.0",
-        "drupal/entity_reference_revisions": "1.14",
+        "drupal/entity_reference_revisions": "1.15",
         "drupal/entity_reference_validators": "^2.0",
         "drupal/fraction": "^3.0",
         "drupal/geofield": "^1.66",
