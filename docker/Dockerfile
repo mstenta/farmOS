@@ -134,7 +134,6 @@ RUN cp -p ${BUILD_PATH}/web/core/phpunit.xml.dist ${BUILD_PATH}/phpunit.xml \
   && sed -i 's|name="MINK_DRIVER_ARGS_WEBDRIVER" value=""|name="MINK_DRIVER_ARGS_WEBDRIVER" value='\''["chrome", { "goog:chromeOptions": { "w3c": true, "args": ["--disable-gpu","--headless", "--no-sandbox"] } }, "http://selenium:4444"]'\''|g' ${BUILD_PATH}/phpunit.xml \
   && sed -i 's|\./|\./web/core/|g' ${BUILD_PATH}/phpunit.xml \
   && sed -i 's|\.\./web/core/|\./web/|g' ${BUILD_PATH}/phpunit.xml \
-  && sed -i 's|  </php>|    <env name="SYMFONY_DEPRECATIONS_HELPER" value="disabled"/>'"\n"'  </php>|g' ${BUILD_PATH}/phpunit.xml \
   && mkdir -p ${BUILD_PATH}/web/sites/simpletest/browser_output
 
 # Change back to the root user.
